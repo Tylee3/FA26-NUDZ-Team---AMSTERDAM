@@ -8,18 +8,18 @@ Noise rule: a change counts only if it gains more than 0.01 against both experts
 
 | Model | IoU / Dice vs expert 1 | IoU / Dice vs expert 2 | IoU / Dice vs both agree | IoU / Dice vs STAPLE | Slices found | False alarms |
 |---|---|---|---|---|---|---|
-| Expert 2 vs expert 1 (human vs human, rats 50, 60) | 0.821 / 0.900 | — | — | — | | |
-| R-CNN 2.5D, fine-tuned on expert 1 | 0.435 / 0.606 | 0.492 / 0.658 | 0.500 / 0.665 | 0.500 / 0.665 | 18/26 | 2 |
-| R-CNN 2.5D, fine-tuned on expert 2 | 0.409 / 0.580 | 0.495 / 0.659 | 0.505 / 0.668 | 0.505 / 0.668 | 18/26 | 2 |
-| R-CNN 2D, fine-tuned on both experts | 0.477 / 0.646 | 0.471 / 0.639 | 0.478 / 0.646 | 0.478 / 0.646 | 16/26 | 1 |
-| R-CNN 2D, fine-tuned on expert 1 | 0.464 / 0.634 | 0.497 / 0.664 | 0.503 / 0.669 | 0.503 / 0.669 | 16/26 | 1 |
-| R-CNN 2D, fine-tuned on expert 2 | 0.398 / 0.569 | 0.375 / 0.545 | 0.383 / 0.553 | 0.383 / 0.553 | 16/26 | 1 |
-| MedSAM2 (no training), the atlas-trained detector's box, whole slice | 0.316 / 0.480 | 0.319 / 0.482 | 0.313 / 0.475 | 0.313 / 0.475 | 21/26 | 13 |
-| MedSAM2 (no training), the atlas-trained detector's box, zoomed window | 0.281 / 0.439 | 0.330 / 0.490 | 0.325 / 0.484 | 0.325 / 0.484 | 18/26 | 11 |
-| MedSAM2 (no training), a box around expert 1's trace, whole slice | 0.351 / 0.520 | 0.217 / 0.317 | 0.213 / 0.313 | 0.213 / 0.313 | 20/26 | 15 |
-| MedSAM2 (no training), a box around expert 1's trace, zoomed window | 0.347 / 0.516 | 0.364 / 0.533 | 0.359 / 0.528 | 0.359 / 0.528 | 16/26 | 10 |
-| R-CNN 2.5D, atlas-trained | 0.227 / 0.370 | 0.298 / 0.459 | 0.298 / 0.459 | 0.298 / 0.459 | 17/26 | 2 |
-| R-CNN 2D, atlas-trained | 0.272 / 0.428 | 0.345 / 0.512 | 0.346 / 0.514 | 0.346 / 0.514 | 18/26 | 2 |
+| Expert 2 vs expert 1 (human vs human, rats 50, 60, 90, 110) | 0.882 / 0.937 | — | — | — | | |
+| R-CNN 2.5D, fine-tuned on expert 1 | 0.435 / 0.606 | 0.414 / 0.585 | 0.405 / 0.575 | 0.405 / 0.575 | 18/26 | 2 |
+| R-CNN 2.5D, fine-tuned on expert 2 | 0.409 / 0.580 | 0.393 / 0.564 | 0.391 / 0.561 | 0.391 / 0.561 | 18/26 | 2 |
+| R-CNN 2D, fine-tuned on both experts | 0.477 / 0.646 | 0.506 / 0.672 | 0.481 / 0.650 | 0.481 / 0.650 | 16/26 | 1 |
+| R-CNN 2D, fine-tuned on expert 1 | 0.464 / 0.634 | 0.505 / 0.671 | 0.473 / 0.643 | 0.473 / 0.643 | 16/26 | 1 |
+| R-CNN 2D, fine-tuned on expert 2 | 0.398 / 0.569 | 0.390 / 0.561 | 0.397 / 0.569 | 0.397 / 0.569 | 16/26 | 1 |
+| MedSAM2 (no training), the atlas-trained detector's box, whole slice | 0.316 / 0.480 | 0.177 / 0.290 | 0.171 / 0.281 | 0.171 / 0.281 | 21/26 | 13 |
+| MedSAM2 (no training), the atlas-trained detector's box, zoomed window | 0.281 / 0.439 | 0.271 / 0.426 | 0.258 / 0.410 | 0.258 / 0.410 | 18/26 | 11 |
+| MedSAM2 (no training), a box around expert 1's trace, whole slice | 0.351 / 0.520 | 0.191 / 0.291 | 0.189 / 0.288 | 0.189 / 0.288 | 20/26 | 15 |
+| MedSAM2 (no training), a box around expert 1's trace, zoomed window | 0.347 / 0.516 | 0.292 / 0.450 | 0.285 / 0.442 | 0.285 / 0.442 | 16/26 | 10 |
+| R-CNN 2.5D, atlas-trained | 0.227 / 0.370 | 0.237 / 0.380 | 0.231 / 0.371 | 0.231 / 0.371 | 17/26 | 2 |
+| R-CNN 2D, atlas-trained | 0.272 / 0.428 | 0.292 / 0.450 | 0.283 / 0.439 | 0.283 / 0.439 | 18/26 | 2 |
 
 Per rat, IoU / Dice vs expert 1:
 
@@ -41,18 +41,18 @@ Per rat, IoU / Dice vs expert 1:
 
 | Model | IoU / Dice vs expert 1 | IoU / Dice vs expert 2 | IoU / Dice vs both agree | IoU / Dice vs STAPLE | Slices found | False alarms |
 |---|---|---|---|---|---|---|
-| Expert 2 vs expert 1 (human vs human, rats 50, 60) | 0.749 / 0.853 | — | — | — | | |
-| R-CNN 2.5D, fine-tuned on expert 1 | 0.370 / 0.540 | 0.423 / 0.593 | 0.405 / 0.576 | 0.405 / 0.576 | 71/123 | 2 |
-| R-CNN 2.5D, fine-tuned on expert 2 | 0.355 / 0.524 | 0.412 / 0.581 | 0.397 / 0.566 | 0.397 / 0.566 | 69/123 | 2 |
-| R-CNN 2D, fine-tuned on both experts | 0.353 / 0.522 | 0.387 / 0.558 | 0.386 / 0.557 | 0.386 / 0.557 | 63/123 | 3 |
-| R-CNN 2D, fine-tuned on expert 1 | 0.418 / 0.590 | 0.474 / 0.642 | 0.461 / 0.631 | 0.461 / 0.631 | 69/123 | 3 |
-| R-CNN 2D, fine-tuned on expert 2 | 0.212 / 0.350 | 0.269 / 0.420 | 0.269 / 0.421 | 0.269 / 0.421 | 60/123 | 3 |
-| MedSAM2 (no training), the atlas-trained detector's box, whole slice | 0.216 / 0.355 | 0.176 / 0.283 | 0.161 / 0.265 | 0.161 / 0.265 | 118/123 | 130 |
-| MedSAM2 (no training), the atlas-trained detector's box, zoomed window | 0.364 / 0.534 | 0.299 / 0.459 | 0.280 / 0.437 | 0.280 / 0.437 | 106/123 | 51 |
-| MedSAM2 (no training), a box around expert 1's trace, whole slice | 0.065 / 0.121 | 0.180 / 0.289 | 0.164 / 0.268 | 0.164 / 0.268 | 88/123 | 94 |
-| MedSAM2 (no training), a box around expert 1's trace, zoomed window | 0.318 / 0.483 | 0.340 / 0.507 | 0.318 / 0.482 | 0.318 / 0.482 | 102/123 | 52 |
-| R-CNN 2.5D, atlas-trained | 0.249 / 0.398 | 0.312 / 0.475 | 0.299 / 0.460 | 0.299 / 0.460 | 75/123 | 2 |
-| R-CNN 2D, atlas-trained | 0.277 / 0.434 | 0.366 / 0.536 | 0.350 / 0.519 | 0.350 / 0.519 | 76/123 | 3 |
+| Expert 2 vs expert 1 (human vs human, rats 50, 60, 90, 110) | 0.852 / 0.920 | — | — | — | | |
+| R-CNN 2.5D, fine-tuned on expert 1 | 0.370 / 0.540 | 0.382 / 0.553 | 0.370 / 0.540 | 0.370 / 0.540 | 71/123 | 2 |
+| R-CNN 2.5D, fine-tuned on expert 2 | 0.355 / 0.524 | 0.387 / 0.557 | 0.381 / 0.551 | 0.381 / 0.551 | 69/123 | 2 |
+| R-CNN 2D, fine-tuned on both experts | 0.353 / 0.522 | 0.372 / 0.542 | 0.360 / 0.529 | 0.360 / 0.529 | 63/123 | 3 |
+| R-CNN 2D, fine-tuned on expert 1 | 0.418 / 0.590 | 0.450 / 0.621 | 0.439 / 0.610 | 0.439 / 0.610 | 69/123 | 3 |
+| R-CNN 2D, fine-tuned on expert 2 | 0.212 / 0.350 | 0.214 / 0.352 | 0.210 / 0.347 | 0.210 / 0.347 | 60/123 | 3 |
+| MedSAM2 (no training), the atlas-trained detector's box, whole slice | 0.216 / 0.355 | 0.138 / 0.235 | 0.136 / 0.232 | 0.136 / 0.232 | 118/123 | 130 |
+| MedSAM2 (no training), the atlas-trained detector's box, zoomed window | 0.364 / 0.534 | 0.301 / 0.462 | 0.280 / 0.437 | 0.280 / 0.437 | 106/123 | 51 |
+| MedSAM2 (no training), a box around expert 1's trace, whole slice | 0.065 / 0.121 | 0.157 / 0.261 | 0.147 / 0.246 | 0.147 / 0.246 | 88/123 | 94 |
+| MedSAM2 (no training), a box around expert 1's trace, zoomed window | 0.318 / 0.483 | 0.301 / 0.463 | 0.286 / 0.444 | 0.286 / 0.444 | 102/123 | 52 |
+| R-CNN 2.5D, atlas-trained | 0.249 / 0.398 | 0.263 / 0.416 | 0.254 / 0.405 | 0.254 / 0.405 | 75/123 | 2 |
+| R-CNN 2D, atlas-trained | 0.277 / 0.434 | 0.271 / 0.419 | 0.254 / 0.399 | 0.254 / 0.399 | 76/123 | 3 |
 
 Per rat, IoU / Dice vs expert 1:
 
