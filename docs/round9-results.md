@@ -21,18 +21,18 @@ Each number is the mean of three training seeds, which land within 0.006 Dice of
 
 ## The 5 high-resolution rats
 
-Every model drops sharply on NUDZ’s 0.2 mm protocol: the best reaches about 0.5 IoU / 0.67 Dice where the experts agree at 0.88 / 0.94. Here the experts agree closely, so the drop is the models (never trained on this protocol), not the labels. No model trained on this protocol; these rats (50, 60, 75, 90, 110) are a test of how well the thick-scan models carry over.
+Every model drops sharply on NUDZ’s 0.2 mm protocol: the best reaches about 0.5 IoU / 0.68 Dice where the experts agree at 0.87 / 0.93. Here the experts agree closely, so the drop is the models (never trained on this protocol), not the labels. No model trained on this protocol; these rats (50, 60, 75, 90, 110) are a test of how well the thick-scan models carry over.
 
 The scans are stored as horizontal slices, so we re-sliced them front to back like the training scans, in two versions: 1 mm slices (each the average of five 0.2 mm slices, like a thick slice) and the native 0.2 mm slices.
 
-| Version | Experts agree (IoU / Dice, rats 50, 60, 90, 110) | Best R-CNN vs expert 1 | Best R-CNN vs expert 2 | 2.5D trained on expert 1, vs expert 2 | Best MedSAM2 vs expert 1 |
+| Version | Experts agree (IoU / Dice) | Best R-CNN vs expert 1 | Best R-CNN vs expert 2 | 2.5D trained on expert 1, vs expert 2 | Best MedSAM2 vs expert 1 |
 |----|----|----|----|----|----|
-| 1 mm | 0.88 / 0.94 | 0.48 / 0.65 (2D, both experts) | 0.51 / 0.67 (2D, both experts) | 0.41 / 0.59 | 0.35 / 0.52 |
-| 0.2 mm | 0.85 / 0.92 | 0.42 / 0.59 (2D, expert 1) | 0.45 / 0.62 (2D, expert 1) | 0.38 / 0.55 | 0.36 / 0.53 |
+| 1 mm | 0.87 / 0.93 | 0.48 / 0.65 (2D, both experts) | 0.51 / 0.68 (2D, expert 1) | 0.45 / 0.62 | 0.35 / 0.52 |
+| 0.2 mm | 0.85 / 0.92 | 0.42 / 0.59 (2D, expert 1) | 0.47 / 0.64 (2D, expert 1) | 0.39 / 0.56 | 0.36 / 0.53 |
 
 - Most of the drop is the detector missing slices: it finds only 16–18 of the 26 slices with hypothalamus on the 1 mm version, mainly the small end slices.
 - On these rats 2D is equal to or better than 2.5D.
-- Expert 2 has traced rats 50, 60, 90 and 110 (rat 75 still to come), so scores against expert 2 cover those 4 rats. Updated 30 November 2026 when the traces for 90 and 110 arrived; scores against expert 1 did not change.
+- Both experts traced all 5 rats. Expert 2's last three traces (90, 110, then 75) arrived 30 November and 1 December 2026; the scores against expert 2 were updated then, and the scores against expert 1 did not change.
 - Do not compare 1 mm and 0.2 mm scores with each other: averaging five slices smooths away some disagreement, so 1 mm scores run higher.
 - The traces taper to a few voxels at the front and back (rat 90’s front slices hold 2, then 10 voxels), so near-empty tiles on the image sheets (delivered separately) are correct.
 

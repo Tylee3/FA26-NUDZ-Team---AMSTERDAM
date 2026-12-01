@@ -823,22 +823,22 @@ Fine-tuning on the hand traces gave the one big jump (IoU 0.55 to 0.68, Dice 0.7
 
 Round 9: the 5 high-resolution rats
 
-Every model drops sharply on NUDZ's 0.2 mm protocol, mainly because the detector misses the small end slices. No model trained on this protocol. Rats 50, 60, 75, 90 and 110, re-sliced to the coronal view in two versions: 1 mm slices like the training scans, and the native 0.2 mm slices. Expert 2 has traced rats 50, 60, 90 and 110 (rat 75 still to come), so the expert 2 columns cover those four. Do not compare 1 mm and 0.2 mm scores with each other: averaging five slices smooths away some disagreement, so 1 mm scores run higher.
+Every model drops sharply on NUDZ's 0.2 mm protocol, mainly because the detector misses the small end slices. No model trained on this protocol. Rats 50, 60, 75, 90 and 110, re-sliced to the coronal view in two versions: 1 mm slices like the training scans, and the native 0.2 mm slices. Both experts traced all 5 rats. Do not compare 1 mm and 0.2 mm scores with each other: averaging five slices smooths away some disagreement, so 1 mm scores run higher.
 
 | **Test** | **1 mm slices: vs expert 1: IoU** | **1 mm slices: vs expert 1: Dice** | **1 mm: vs expert 2: IoU** | **1 mm: vs expert 2: Dice** | **1 mm: slices found (of 26)** | **0.2 mm slices: vs expert 1: IoU** | **0.2 mm slices: vs expert 1: Dice** | **0.2 mm: vs expert 2: IoU** | **0.2 mm: vs expert 2: Dice** | **0.2 mm: slices found (of 123)** |
 |----|----|----|----|----|----|----|----|----|----|----|
-| Expert 2's traces vs expert 1 (rats 50, 60, 90, 110) | 0.88 | 0.94 | — | — |  | 0.85 | 0.92 | — | — |  |
-| R-CNN 2D, atlas-trained | 0.27 | 0.43 | 0.29 | 0.45 | 18 | 0.28 | 0.43 | 0.27 | 0.42 | 76 |
-| R-CNN 2D, fine-tuned on expert 1 | 0.46 | 0.63 | 0.51 | 0.67 | 16 | 0.42 | 0.59 | 0.45 | 0.62 | 69 |
-| R-CNN 2D, fine-tuned on expert 2 | 0.40 | 0.57 | 0.39 | 0.56 | 16 | 0.21 | 0.35 | 0.21 | 0.35 | 60 |
-| R-CNN 2D, fine-tuned on both experts | 0.48 | 0.65 | 0.51 | 0.67 | 16 | 0.35 | 0.52 | 0.37 | 0.54 | 63 |
-| R-CNN 2.5D, atlas-trained | 0.23 | 0.37 | 0.24 | 0.38 | 17 | 0.25 | 0.40 | 0.26 | 0.42 | 75 |
-| R-CNN 2.5D, fine-tuned on expert 1 | 0.44 | 0.61 | 0.41 | 0.58 | 18 | 0.37 | 0.54 | 0.38 | 0.55 | 71 |
-| R-CNN 2.5D, fine-tuned on expert 2 | 0.41 | 0.58 | 0.39 | 0.56 | 18 | 0.36 | 0.52 | 0.39 | 0.56 | 69 |
-| MedSAM2, detector's box, whole slice | 0.32 | 0.48 | 0.18 | 0.29 | 21 | 0.22 | 0.36 | 0.14 | 0.23 | 118 |
-| MedSAM2, detector's box, zoomed | 0.28 | 0.44 | 0.27 | 0.43 | 18 | 0.36 | 0.53 | 0.30 | 0.46 | 106 |
-| MedSAM2, expert 1's box, whole slice | 0.35 | 0.52 | 0.19 | 0.29 | 20 | 0.07 | 0.12 | 0.16 | 0.26 | 88 |
-| MedSAM2, expert 1's box, zoomed | 0.35 | 0.52 | 0.29 | 0.45 | 16 | 0.32 | 0.48 | 0.30 | 0.46 | 102 |
+| Expert 2's traces vs expert 1 (all 5 rats) | 0.87 | 0.93 | — | — |  | 0.85 | 0.92 | — | — |  |
+| R-CNN 2D, atlas-trained | 0.27 | 0.43 | 0.27 | 0.43 | 18 | 0.28 | 0.43 | 0.28 | 0.43 | 76 |
+| R-CNN 2D, fine-tuned on expert 1 | 0.46 | 0.63 | 0.51 | 0.68 | 16 | 0.42 | 0.59 | 0.47 | 0.64 | 69 |
+| R-CNN 2D, fine-tuned on expert 2 | 0.40 | 0.57 | 0.40 | 0.57 | 16 | 0.21 | 0.35 | 0.21 | 0.35 | 60 |
+| R-CNN 2D, fine-tuned on both experts | 0.48 | 0.65 | 0.51 | 0.67 | 16 | 0.35 | 0.52 | 0.38 | 0.55 | 63 |
+| R-CNN 2.5D, atlas-trained | 0.23 | 0.37 | 0.22 | 0.37 | 17 | 0.25 | 0.40 | 0.25 | 0.40 | 75 |
+| R-CNN 2.5D, fine-tuned on expert 1 | 0.44 | 0.61 | 0.45 | 0.62 | 18 | 0.37 | 0.54 | 0.39 | 0.56 | 71 |
+| R-CNN 2.5D, fine-tuned on expert 2 | 0.41 | 0.58 | 0.42 | 0.59 | 18 | 0.36 | 0.52 | 0.42 | 0.59 | 69 |
+| MedSAM2, detector's box, whole slice | 0.32 | 0.48 | 0.27 | 0.43 | 21 | 0.22 | 0.36 | 0.21 | 0.35 | 118 |
+| MedSAM2, detector's box, zoomed | 0.28 | 0.44 | 0.24 | 0.39 | 18 | 0.36 | 0.53 | 0.33 | 0.49 | 106 |
+| MedSAM2, expert 1's box, whole slice | 0.35 | 0.52 | 0.35 | 0.51 | 20 | 0.07 | 0.12 | 0.07 | 0.12 | 88 |
+| MedSAM2, expert 1's box, zoomed | 0.35 | 0.52 | 0.34 | 0.51 | 16 | 0.32 | 0.48 | 0.32 | 0.48 | 102 |
 
 Tests we stopped or retired
 

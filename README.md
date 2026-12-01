@@ -18,7 +18,7 @@ the hypothalamus about as well as the two experts agree with each other:
 
 Median 3D overlap over the test rats; no model was scored on a rat it trained on. On
 NUDZ's 0.2 mm isotropic protocol, which no model was trained on, the best model reaches
-about 0.5 IoU while the experts agree at 0.85–0.88, so that protocol needs training data
+about 0.5 IoU while the experts agree at 0.85–0.87, so that protocol needs training data
 of its own.
 
 What we found, in detail:
@@ -133,7 +133,7 @@ scan size rather than the number. All training used the thick protocol;
 
 **Hand-traced rats.** Thick protocol: 1, 3–10, 15, 25, 35, 100, 125 (14 rats, both
 experts; rat 2's file is atlas-derived, not a hand trace). Isotropic protocol: 50, 60, 75,
-90, 110 (expert 1 on all; expert 2 on 50, 60, 90, 110).
+90, 110 (both experts on all 5).
 
 ## What is in this repository
 
