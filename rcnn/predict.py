@@ -172,7 +172,6 @@ def main():
     result = sitk.GetImageFromArray(mask.astype(np.uint8))
     result.CopyInformation(grid)
     sitk.WriteImage(result, str(out / "hypothalamus.nrrd"), True)
-    preview(images, mask, out / "preview.png")
 
     voxel_mm3 = float(np.prod(grid.GetSpacing()))
     found = [z for z in range(len(mask)) if mask[z].any()]
@@ -183,7 +182,11 @@ def main():
              f"models: {', '.join(str(p.relative_to(ROOT)) for p in files)}"]
     (out / "summary.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(f"wrote {out}/hypothalamus.nrrd, summary.txt, preview.png")
+    try:
+        preview(images, mask, out / "preview.png")
+        print(f"wrote {out}/hypothalamus.nrrd, summary.txt, preview.png")
+    except Exception as e:
+        print(f"wrote {out}/hypothalamus.nrrd and summary.txt; the preview failed ({e})")
 
 
 if __name__ == "__main__":
