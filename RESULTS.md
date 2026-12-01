@@ -1,3 +1,5 @@
+> **Historical notes from October 2026.** Superseded by the [README](README.md) and [docs/](docs/); kept for the record. Numbers here are from earlier test sets.
+
 # Results
 
 Median Dice and IoU of every method on the 9 hand-traced test rats (1, 3–10), measured over the

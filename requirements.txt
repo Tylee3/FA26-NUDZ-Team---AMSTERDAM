@@ -1,0 +1,12 @@
+# Versions we ran with (Python 3.14, macOS). Newer versions should work.
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.3
+scipy==1.18.1
+SimpleITK==2.5.6
+pynrrd==1.1.3
+pillow==12.3.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+# only for rcnn/selective_search.py and the early Roboflow/COCO scripts
+opencv-contrib-python-headless==5.0.0.93

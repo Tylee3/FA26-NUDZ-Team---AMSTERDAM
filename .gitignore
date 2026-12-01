@@ -70,3 +70,17 @@ rcnn_out_14/_trained_on_duplicate_rat4/
 third_party/
 .venv-medsam2/
 rcnn_out_14/_retired_round8_rescue/
+
+# handover: predict.py outputs (show scans) and downloaded weights
+predictions/
+weights/
+# class material, not part of the handover
+presentations/
+proposal/
+# Colab Mesh R-CNN model files (over GitHub's 100 MB limit)
+colab-output-2026-10-19/**/*.pt
+# scan pictures and class planning files, removed from the repo for the handover
+auto_seg_out/batch_overlay.png
+public_atlas_test/overlays.png
+deadline_calendar.html
+Hypothalamus_Segmentation_Deadline_Calendar.docx

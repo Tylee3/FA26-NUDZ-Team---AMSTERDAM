@@ -13,7 +13,7 @@ See `public_atlas_test.py` for how the images were made and the limits of this t
 
 For comparison, on CAMRI's own hand-traced rats: Mask R-CNN Dice 0.74 / IoU 0.59; + augmentation 0.72 / 0.56 (see `RESULTS.md`).
 
-![overlays](overlays.png)
+(The overlay picture, `overlays.png`, shows scans, so it is kept out of the repository.)
 
 Yellow = agreement, red = model only, green = label only (first view of each brain).
 

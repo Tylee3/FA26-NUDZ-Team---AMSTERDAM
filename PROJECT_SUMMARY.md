@@ -1,3 +1,5 @@
+> **Historical notes from October 2026.** Superseded by the [README](README.md) and [docs/](docs/); kept for the record. Numbers here are from earlier test sets.
+
 # Project: Hypothalamus MRI Segmentation — NUDZ Challenge Project
 
 **Company**: National Institute of Mental Health (NUDZ), Czech Republic — Nano-neuromedicine lab

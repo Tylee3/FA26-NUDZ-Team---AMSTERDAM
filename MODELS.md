@@ -1,3 +1,5 @@
+> **Historical notes from October 2026.** Superseded by the [README](README.md) and [docs/](docs/); kept for the record. Numbers here are from earlier test sets.
+
 # What each method does, and why it scores what it scores
 
 A companion to [RESULTS.md](RESULTS.md) and the full table in
