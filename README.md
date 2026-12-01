@@ -34,6 +34,33 @@ to human MRI and assessing mobile deployment. NUDZ's two-week priorities moved t
 to hand-traced training, 2.5D, MedSAM2, the failing rats and the high-resolution scans
 instead, so those two items were not started.
 
+## Getting started
+
+The code is here on GitHub; the files too big for git, or that show scans, are on the
+handover Google Drive (shared with NUDZ; you need access):
+**https://drive.google.com/drive/folders/1hvipPIjd7LTRiTFPSYZqvca_cNMBOmaY**
+
+| Drive folder | What | Where it goes |
+|---|---|---|
+| `Weights/` | the 11 trained models (1.8 GB; its README.txt says which is which) | the repository's `weights/` folder |
+| `Image sheets/` | slice-by-slice pictures of every model on every rat | anywhere; they are for viewing |
+| `Documents/` | the write-ups in `docs/` as Word files | anywhere |
+
+1. Get the code: `git clone https://github.com/Tylee3/FA26-NUDZ-Team---AMSTERDAM.git`
+   (or "Code > Download ZIP" on GitHub).
+2. Download the Drive's `Weights` folder and put its files in `weights/` inside the
+   repository.
+3. Install Python 3.10 or newer, then:
+   ```
+   cd FA26-NUDZ-Team---AMSTERDAM
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+4. Run the model on a scan (next section).
+
+To retrain or re-score, you also need NUDZ's scans and hand traces (see Data below).
+
 ## Run the model on a new scan
 
 ```
@@ -52,19 +79,9 @@ default both experts), `--device cpu|mps|cuda`. Thick-protocol scans (256 x 256 
 0.1 x 0.1 x 1 mm) are used as they are; other scans are resampled to 1 mm coronal slices
 first (see the script's docstring). It runs on a laptop CPU.
 
-The trained weights (about 660 MB) are not in git. If `rcnn_out_14/` has the trained
-runs they are used from there; otherwise `predict.py` downloads them once into `weights/`
-from this repository's GitHub release `models-v1`.
-
-## Setup
-
-Python 3.10 or newer.
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+It needs 4 of the 11 weight files in `weights/` (`faster_rcnn.pt` and
+`finetune_<experts>_fold0-2.pt`); if they are missing it says so and prints the Drive
+link. A machine that has the original training runs in `rcnn_out_14/` uses those instead.
 
 MedSAM2 has its own environment and weights; see the docstring of `rcnn/medsam2.py`.
 
@@ -99,8 +116,10 @@ Results tables: `rcnn_out_14/comparison.md` (all models, 14 rats),
 
 ## Data (not in this repository)
 
-NUDZ's scans and hand traces stay on the shared Google Drive and are kept out of git by
-`.gitignore`, as are pictures that show scans. The code expects them at:
+NUDZ's scans and hand traces stay on NUDZ's project Google Drive
+(https://drive.google.com/drive/folders/1fejx9sdQYZvacrPNZYKEDUYDMc-H3p3J, access
+needed) and are kept out of git by `.gitignore`, as are pictures that show scans. To
+retrain or re-score, download them and place them in the repository at:
 
 - `T2 for segmentation/sub-NNN_ses-1_acq-RARE_T2w.nii`: the T2 scans
 - `Manual Segments/Segmented nrrd/Me/` and `.../Other/`: hand traces by expert 1

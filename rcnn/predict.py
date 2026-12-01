@@ -24,14 +24,15 @@ Scans:
     trained on thick scans only and score lower on these (see rcnn_out_hr/HIGHRES.md).
 
 Weights: read from rcnn_out_14/ when this repo has the trained runs; otherwise from
-weights/, downloaded on first use from the GitHub release named in RELEASE_URL.
+weights/. The weights are too big for git: download the Weights folder from the handover
+Google Drive (DRIVE_URL) into weights/.
 
 Usage (from the repo root):
   python3 -m rcnn.predict path/to/scan.nii [--out folder] [--experts both] [--device cpu]
 """
 
 import argparse
-import urllib.request
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +42,7 @@ import torch
 from .common import ROOT, image_tensor, pick_device
 from .zoom import STAGE1_THRESHOLD, STAGE2_THRESHOLD, cut, paste, window
 
-RELEASE_URL = "https://github.com/Tylee3/FA26-NUDZ-Team---AMSTERDAM/releases/download/models-v1"
+DRIVE_URL = "https://drive.google.com/drive/folders/1hvipPIjd7LTRiTFPSYZqvca_cNMBOmaY"
 WEIGHTS_DIR = ROOT / "weights"
 RUNS_DIR = ROOT / "rcnn_out_14"
 
@@ -51,19 +52,16 @@ SIZE, PIXEL, SLICE_MM, THIN_MM, SPAN_MM = 256, 0.1, 1.0, 0.2, 12.0
 
 
 def weight_files(experts):
-    """[detector, fold0, fold1, fold2]: local training runs if present, else weights/ (downloaded)."""
+    """[detector, fold0, fold1, fold2]: local training runs if present, else weights/."""
     local = [RUNS_DIR / "faster_rcnn/model.pt"] + [RUNS_DIR / f"finetune_cv/{experts}/fold{k}/model.pt" for k in range(3)]
     if all(p.exists() for p in local):
         return local
-    names = ["faster_rcnn.pt"] + [f"finetune_{experts}_fold{k}.pt" for k in range(3)]
-    WEIGHTS_DIR.mkdir(exist_ok=True)
-    files = []
-    for name in names:
-        path = WEIGHTS_DIR / name
-        if not path.exists():
-            print(f"downloading {name} (about 165 MB) ...", flush=True)
-            urllib.request.urlretrieve(f"{RELEASE_URL}/{name}", path)
-        files.append(path)
+    files = [WEIGHTS_DIR / "faster_rcnn.pt"] + [WEIGHTS_DIR / f"finetune_{experts}_fold{k}.pt" for k in range(3)]
+    missing = [p.name for p in files if not p.exists()]
+    if missing:
+        sys.exit(f"Model weights not found: {', '.join(missing)}\n"
+                 f"Download the Weights folder from the handover Google Drive:\n  {DRIVE_URL}\n"
+                 f"and put its files in {WEIGHTS_DIR}/")
     return files
 
 
